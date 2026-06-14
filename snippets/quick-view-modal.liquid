@@ -1,0 +1,13 @@
+{% comment %}
+  KOVR Quick View Modal Snippet
+  Usage: {% render 'quick-view-modal' %}
+{% endcomment %}
+
+<div id="QuickViewModal" class="modal" aria-hidden="true" tabindex="-1">
+  <button type="button" class="modal__close" data-modal-close aria-label="Close modal">
+    {% render 'icons', icon: 'close' %}
+  </button>
+  <div class="modal__content">
+    <!-- Content injected via AJAX theme.js -->
+  </div>
+</div>

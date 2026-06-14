@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "size-guide",
+      "settings": {
+        "title": "SIZE CHART"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

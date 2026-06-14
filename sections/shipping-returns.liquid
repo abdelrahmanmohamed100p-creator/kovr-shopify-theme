@@ -1,0 +1,52 @@
+<div class="section-padding container" style="max-width: 800px;">
+  <h1 class="section-title text-center" style="margin-bottom: 16px;">{{ section.settings.title | default: 'SHIPPING & RETURNS' }}</h1>
+  <p class="section-subtitle text-center" style="margin-bottom: 48px;">Delivering premium quality nationwide inside Egypt.</p>
+
+  <div style="margin-bottom: 40px;">
+    <h2 style="font-family: var(--font-heading); font-size: 14px; text-transform: uppercase; margin-bottom: 16px; border-bottom: 1px solid var(--color-border); padding-bottom: 8px;">Egyptian Shipping Timelines & Fees</h2>
+    <p style="font-size: 15px; color: var(--color-text-muted); line-height: 1.8; margin-bottom: 16px;">
+      We work with top local couriers to get your street units delivered safely. You will receive an SMS confirmation once your order leaves our warehouse.
+    </p>
+    <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; font-size: 14px;">
+      <li style="border-bottom: 1px solid var(--color-border); padding-bottom: 8px; display: flex; justify-content: space-between;">
+        <span><strong>Cairo, Giza, Alexandria:</strong> 2 - 3 working days</span>
+        <span>60.00 EGP (FREE over 1500 EGP)</span>
+      </li>
+      <li style="border-bottom: 1px solid var(--color-border); padding-bottom: 8px; display: flex; justify-content: space-between;">
+        <span><strong>Delta & Canal Zone Governorates:</strong> 3 - 4 working days</span>
+        <span>70.00 EGP (FREE over 1500 EGP)</span>
+      </li>
+      <li style="border-bottom: 1px solid var(--color-border); padding-bottom: 8px; display: flex; justify-content: space-between;">
+        <span><strong>Upper Egypt & Red Sea Governorates:</strong> 4 - 5 working days</span>
+        <span>90.00 EGP (FREE over 1500 EGP)</span>
+      </li>
+    </ul>
+  </div>
+
+  <div style="margin-bottom: 40px;">
+    <h2 style="font-family: var(--font-heading); font-size: 14px; text-transform: uppercase; margin-bottom: 16px; border-bottom: 1px solid var(--color-border); padding-bottom: 8px;">Returns & Exchanges</h2>
+    <p style="font-size: 15px; color: var(--color-text-muted); line-height: 1.8; margin-bottom: 12px;">
+      <strong>14-Day Guarantee:</strong> If you are not satisfied with your purchase, you can exchange or return it within 14 days of delivery.
+    </p>
+    <p style="font-size: 15px; color: var(--color-text-muted); line-height: 1.8; margin-bottom: 12px;">
+      <strong>Courier Inspection:</strong> You are allowed to inspect and try on the units while the courier is at your door. If they don't fit, simply hand them back to the courier and pay the shipping fees.
+    </p>
+    <p style="font-size: 15px; color: var(--color-text-muted); line-height: 1.8;">
+      <strong>Terms:</strong> For returns made after the courier leaves, items must be in their original condition (unworn, unwashed, with all tags and packaging intact). Standard shipping fees apply to returns and exchanges.
+    </p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Shipping & Returns",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Shipping & Returns"
+    }
+  ]
+}
+{% endschema %}

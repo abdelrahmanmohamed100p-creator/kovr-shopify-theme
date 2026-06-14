@@ -1,0 +1,71 @@
+{% layout none %}
+<div class="product-single product-quickview" data-product-id="{{ product.id }}" style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start;">
+  <!-- Gallery -->
+  <div class="product-gallery">
+    {% if product.featured_image != blank %}
+      <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" class="product-gallery__item" style="width: 100%; aspect-ratio: 3/4; object-fit: cover;">
+    {% else %}
+      {{ 'product-1' | placeholder_svg_tag: 'product-gallery__item' }}
+    {% endif %}
+  </div>
+  
+  <!-- Info -->
+  <div class="product-info">
+    <!-- Variant data array -->
+    <script type="application/json" data-variant-json>
+      {{ product.variants | json }}
+    </script>
+    
+    <span style="font-family: var(--font-heading); font-size: 10px; color: var(--color-text-muted); letter-spacing: 1px; display: block; margin-bottom: 4px;">{{ product.vendor }}</span>
+    <h2 class="product-title" style="font-size: 24px; margin-bottom: 8px;">{{ product.title }}</h2>
+    
+    <div class="product-price-wrapper" style="font-size: 18px; margin-bottom: 16px; font-family: var(--font-heading); font-weight: 700;">
+      <span class="product-price" data-price-val>{{ product.selected_or_first_available_variant.price | money }}</span>
+    </div>
+    
+    <div class="product-description" style="font-size: 13px; line-height: 1.5; color: var(--color-text-muted); margin-bottom: 20px;">
+      {{ product.description | strip_html | truncatewords: 30 }}
+    </div>
+
+    <!-- Variant Option Selectors -->
+    {%- unless product.has_only_default_variant -%}
+      {%- for option in product.options_with_values -%}
+        <div class="product-option" style="margin-bottom: 16px;">
+          <span class="product-option__title" style="font-size: 11px; margin-bottom: 8px;">{{ option.name }}</span>
+          <div class="product-option__values">
+            {%- for value in option.values -%}
+              <input 
+                type="radio" 
+                id="OptionQuick-{{ option.position }}-{{ value | handleize }}" 
+                name="options[{{ option.name }}]" 
+                value="{{ value | escape }}" 
+                class="swatch-input" 
+                {% if option.selected_value == value %}checked{% endif %}
+              >
+              <label class="swatch-label" for="OptionQuick-{{ option.position }}-{{ value | handleize }}" style="padding: 8px 14px; font-size: 11px;">{{ value }}</label>
+            {%- endfor -}
+          </div>
+        </div>
+      {%- endfor -}
+    {%- endunless -}
+
+    <div style="margin-top: 24px;">
+      {%- form 'product', product, id: 'product-form-quick', data-ajax-cart-form: '' -}
+        <select name="id" data-main-variant-select style="display: none;">
+          {%- for variant in product.variants -%}
+            <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>
+              {{ variant.title }}
+            </option>
+          {%- endfor -}
+        </select>
+        <button type="submit" name="add" class="btn btn--primary btn--full" data-add-to-cart-submit style="padding: 14px 0;">
+          Add to Cart
+        </button>
+      {%- endform -}
+    </div>
+    
+    <a href="{{ product.url }}" style="display: block; text-align: center; font-size: 11px; margin-top: 16px; text-decoration: underline; color: var(--color-text-muted); text-transform: uppercase; font-family: var(--font-heading); font-weight: bold; letter-spacing: 1px;">
+      View Full Details
+    </a>
+  </div>
+</div>

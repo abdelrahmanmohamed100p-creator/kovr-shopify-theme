@@ -1,0 +1,78 @@
+{%- liquid
+  assign best_sellers_col = collections[section.settings.collection]
+  assign limit = section.settings.product_limit | default: 4
+-%}
+
+<div style="background-color: var(--color-bg-secondary); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+  <div class="section-padding container">
+    <div style="text-align: center; margin-bottom: 48px;">
+      <h2 class="section-title">{{ section.settings.title | default: 'BEST SELLERS' }}</h2>
+      <p class="section-subtitle">{{ section.settings.subtitle | default: 'Tested for maximum intensity. Engineered for the street.' }}</p>
+    </div>
+
+    <div class="product-grid">
+      {%- if best_sellers_col != blank and best_sellers_col.products_count > 0 -%}
+        {%- for product in best_sellers_col.products limit: limit -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -}
+      {%- else -}
+        <!-- Onboarding Mockup cards -->
+        {%- for i in (1..limit) -%}
+          <div class="product-card" style="background-color: var(--color-bg);">
+            <div class="product-card__media">
+              {{ 'product-' | append: i | placeholder_svg_tag: 'product-card__image product-card__image--primary' }}
+            </div>
+            <div class="product-card__info">
+              <div>
+                <div class="product-card__vendor">KOVR PERFORMANCE</div>
+                <h3 class="product-card__title">Overload Gym Tee {{ i }}</h3>
+              </div>
+              <div class="product-card__price">
+                <span class="product-card__price-current">520.00 EGP</span>
+              </div>
+            </div>
+          </div>
+        {%- endfor -}
+      {%- endif -}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Best Sellers",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "BEST SELLERS"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "Tested for maximum intensity. Engineered for the street."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "label": "Product Limit",
+      "min": 4,
+      "max": 8,
+      "step": 4,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Best Sellers"
+    }
+  ]
+}
+{% endschema %}

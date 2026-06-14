@@ -1,0 +1,88 @@
+{% comment %}
+  KOVR Product Card Snippet
+  Usage: {% render 'product-card', product: product %}
+{% endcomment %}
+
+{%- liquid
+  assign primary_image = product.featured_media.preview_image
+  assign secondary_image = product.media[1].preview_image
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+-%}
+
+<div class="product-card" data-product-card-id="{{ product.id }}">
+  <div class="product-card__media">
+    <!-- Badges -->
+    <div class="product-card__badges">
+      {% if product.available == false %}
+        <span class="badge badge--soldout">{{ 'products.product.sold_out' | t }}</span>
+      {% elsif on_sale %}
+        <span class="badge badge--limited">Sale</span>
+      {% elsif product.tags contains 'new' or product.tags contains 'New' %}
+        <span class="badge badge--new">New Drop</span>
+      {% elsif product.tags contains 'limited' or product.tags contains 'Limited' %}
+        <span class="badge badge--limited">Limited Drop</span>
+      {% endif %}
+    </div>
+
+    <a href="{{ product.url }}" class="product-card__link" aria-label="View {{ product.title | escape }}">
+      <!-- Primary Image -->
+      {% if primary_image != blank %}
+        <img 
+          src="{{ primary_image | image_url: width: 500 }}" 
+          alt="{{ primary_image.alt | default: product.title | escape }}"
+          width="500"
+          height="667"
+          loading="lazy"
+          class="product-card__image product-card__image--primary"
+        >
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'product-card__image product-card__image--primary' }}
+      {% endif %}
+
+      <!-- Secondary Image for hover effect -->
+      {% if secondary_image != blank %}
+        <img 
+          src="{{ secondary_image | image_url: width: 500 }}" 
+          alt="{{ secondary_image.alt | default: product.title | escape }}"
+          width="500"
+          height="667"
+          loading="lazy"
+          class="product-card__image product-card__image--secondary"
+        >
+      {% endif %}
+    </a>
+
+    <!-- Quick view / Add triggers -->
+    {% if product.available %}
+      <button 
+        type="button" 
+        class="product-card__quick-add-btn" 
+        data-quick-view-trigger 
+        data-product-handle="{{ product.handle }}"
+      >
+        Quick Add
+      </button>
+    {% endif %}
+  </div>
+
+  <div class="product-card__info">
+    <div>
+      {% if product.vendor != blank %}
+        <div class="product-card__vendor">{{ product.vendor }}</div>
+      {% endif %}
+      <a href="{{ product.url }}" class="product-card__title-link">
+        <h3 class="product-card__title">{{ product.title }}</h3>
+      </a>
+    </div>
+
+    <div class="product-card__price">
+      {% if on_sale %}
+        <span class="product-card__price-compare">{{ product.compare_at_price | money }}</span>
+      {% endif %}
+      <span class="product-card__price-current">{{ product.price | money }}</span>
+    </div>
+  </div>
+</div>

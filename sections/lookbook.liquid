@@ -1,0 +1,139 @@
+<div class="section-padding container">
+  <div style="text-align: center; margin-bottom: 48px;">
+    <h2 class="section-title">{{ section.settings.title | default: 'THE URBAN LOOKBOOK' }}</h2>
+    <p class="section-subtitle">{{ section.settings.subtitle | default: 'KOVR units styled in the wild. Real performance, raw energy.' }}</p>
+  </div>
+
+  <div class="lookbook-grid">
+    <!-- Image Item 1 -->
+    <div class="lookbook-item lookbook-item--large">
+      {%- if section.settings.image_1 != blank -}
+        <img src="{{ section.settings.image_1 | image_url: width: 1200 }}" alt="Lookbook 1" loading="lazy" width="600" height="800">
+      {%- else -}
+        <div class="lookbook-placeholder">[ LIFESTYLE UNIT A ]</div>
+      {%- endif -}
+    </div>
+
+    <!-- Image Item 2 -->
+    <div class="lookbook-item lookbook-item--medium">
+      {%- if section.settings.image_2 != blank -}
+        <img src="{{ section.settings.image_2 | image_url: width: 800 }}" alt="Lookbook 2" loading="lazy" width="400" height="500">
+      {%- else -}
+        <div class="lookbook-placeholder">[ LIFESTYLE UNIT B ]</div>
+      {%- endif -}
+    </div>
+
+    <!-- Image Item 3 -->
+    <div class="lookbook-item lookbook-item--small">
+      {%- if section.settings.image_3 != blank -}
+        <img src="{{ section.settings.image_3 | image_url: width: 800 }}" alt="Lookbook 3" loading="lazy" width="400" height="500">
+      {%- else -}
+        <div class="lookbook-placeholder">[ LIFESTYLE UNIT C ]</div>
+      {%- endif -}
+    </div>
+  </div>
+</div>
+
+<style>
+.lookbook-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 24px;
+}
+
+.lookbook-item {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.lookbook-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.lookbook-item:hover img {
+  transform: scale(1.03);
+}
+
+.lookbook-item--large {
+  grid-row: span 2;
+  aspect-ratio: 3/4;
+}
+
+.lookbook-item--medium, .lookbook-item--small {
+  aspect-ratio: 4/3;
+}
+
+.lookbook-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  font-family: var(--font-heading);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+  .lookbook-grid {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto !important;
+    gap: 16px;
+  }
+  .lookbook-item--large {
+    grid-row: span 1;
+    aspect-ratio: 3/4;
+  }
+  .lookbook-item--medium, .lookbook-item--small {
+    aspect-ratio: 3/4;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Lookbook Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "THE URBAN LOOKBOOK"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "KOVR units styled in the wild. Real performance, raw energy."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Large Image (Left Column)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Top Right Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Bottom Right Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lookbook Grid"
+    }
+  ]
+}
+{% endschema %}

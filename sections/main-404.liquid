@@ -1,0 +1,21 @@
+<div class="section-padding container text-center" style="max-width: 600px; padding-top: 120px; padding-bottom: 120px;">
+  <span style="font-family: var(--font-heading); font-size: 11px; font-weight: 700; color: var(--color-accent); letter-spacing: 2px; text-transform: uppercase;">
+    ERROR 404
+  </span>
+  <h1 class="section-title" style="margin-top: 12px; margin-bottom: 16px;">
+    {{ 'templates.404.title' | t | default: 'PAGE NOT FOUND' }}
+  </h1>
+  <p class="section-subtitle" style="margin-bottom: 40px;">
+    {{ 'templates.404.subtext' | t | default: 'The page you are looking for does not exist or has been moved.' }}
+  </p>
+  <a href="/" class="btn btn--primary">
+    {{ 'templates.404.link' | t | default: 'Go Back Home' }}
+  </a>
+</div>
+
+{% schema %}
+{
+  "name": "404 Error Page",
+  "settings": []
+}
+{% endschema %}

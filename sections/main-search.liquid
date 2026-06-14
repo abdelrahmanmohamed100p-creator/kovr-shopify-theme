@@ -1,0 +1,70 @@
+<div class="section-padding container">
+  <div style="max-width: 600px; margin: 0 auto 56px auto; text-align: center;">
+    <h1 class="section-title">{{ 'general.search.heading' | t }}</h1>
+    
+    <form action="{{ routes.search_url }}" method="get" role="search" style="position: relative; margin-top: 24px;">
+      <input 
+        type="search" 
+        name="q" 
+        value="{{ search.terms | escape }}" 
+        placeholder="{{ 'general.search.placeholder' | t }}" 
+        class="form-input"
+        style="padding-right: 60px;"
+      >
+      <button type="submit" style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--color-text-muted);">
+        {% render 'icons', icon: 'search' %}
+      </button>
+    </form>
+  </div>
+
+  {%- if search.performed -}
+    {%- paginate search.results by 12 -%}
+      {%- if search.results_count > 0 -%}
+        <div style="margin-bottom: 32px; font-size: 14px; color: var(--color-text-muted);">
+          {{ search.results_count }} results found for "{{ search.terms }}"
+        </div>
+
+        <div class="product-grid">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {% render 'product-card', product: item %}
+            {%- endif -}
+          {%- endfor -}
+        </div>
+
+        <!-- Pagination -->
+        {%- if paginate.pages > 1 -%}
+          <div style="margin-top: 64px; display: flex; justify-content: center; gap: 12px; align-items: center; font-family: var(--font-heading); font-size: 13px;">
+            {%- if paginate.previous -%}
+              <a href="{{ paginate.previous.url }}" style="border: 1px solid var(--color-border); padding: 8px 16px;">&laquo; Previous</a>
+            {%- endif -}
+            
+            {%- for part in paginate.parts -%}
+              {%- if part.is_link -%}
+                <a href="{{ part.url }}" style="border: 1px solid var(--color-border); padding: 8px 16px;">{{ part.title }}</a>
+              {%- else -%}
+                <span style="border: 1px solid var(--color-text); background-color: var(--color-text); color: var(--color-bg); padding: 8px 16px;">{{ part.title }}</span>
+              {%- endif -}
+            {%- endfor -}
+
+            {%- if paginate.next -%}
+              <a href="{{ paginate.next.url }}" style="border: 1px solid var(--color-border); padding: 8px 16px;">Next &raquo;</a>
+            {%- endif -}
+          </div>
+        {%- endif -}
+
+      {%- else -}
+        <div class="text-center" style="padding: 40px 0;">
+          <p class="section-subtitle">{{ 'general.search.no_results' | t: terms: search.terms }}</p>
+        </div>
+      {%- endif -}
+    {%- endpaginate -}
+  {%- endif -}
+</div>
+
+{% schema %}
+{
+  "name": "Search Results",
+  "settings": []
+}
+{% endschema %}

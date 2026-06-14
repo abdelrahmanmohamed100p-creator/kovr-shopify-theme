@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "shipping-returns",
+      "settings": {
+        "title": "SHIPPING & RETURNS"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

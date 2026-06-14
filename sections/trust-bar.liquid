@@ -1,0 +1,91 @@
+<div class="trust-bar">
+  <div class="container trust-bar__grid">
+    {%- for block in section.blocks -%}
+      <div class="trust-item" {{ block.shopify_attributes }}>
+        <div class="trust-item__icon">
+          {% render 'icons', icon: block.settings.icon %}
+        </div>
+        <div>
+          <h4 class="trust-item__title">{{ block.settings.title }}</h4>
+          <p class="trust-item__desc">{{ block.settings.description }}</p>
+        </div>
+      </div>
+    {%- endfor -}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Trust Bar",
+  "max_blocks": 4,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "Trust Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "truck",
+          "options": [
+            { "value": "truck", "label": "Shipping Truck" },
+            { "value": "shield-check", "label": "Shield Check" },
+            { "value": "arrow-path", "label": "Circular Arrows" },
+            { "value": "sparkles", "label": "Sparkles" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "NATIONWIDE SHIPPING"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Fast delivery within 2-4 days in Egypt"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "trust_item",
+        "settings": {
+          "icon": "truck",
+          "title": "FAST DELIVERY IN EGYPT",
+          "description": "2-4 working days nationwide"
+        }
+      },
+      {
+        "type": "trust_item",
+        "settings": {
+          "icon": "shield-check",
+          "title": "SECURE CHECKOUT",
+          "description": "Cash on delivery or card"
+        }
+      },
+      {
+        "type": "trust_item",
+        "settings": {
+          "icon": "sparkles",
+          "title": "PREMIUM QUALITY",
+          "description": "Tailored local gymwear fabrics"
+        }
+      },
+      {
+        "type": "trust_item",
+        "settings": {
+          "icon": "arrow-path",
+          "title": "EASY RETURNS",
+          "description": "14-day replacement policy"
+        }
+      }
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "terms-conditions",
+      "settings": {
+        "title": "TERMS & CONDITIONS"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

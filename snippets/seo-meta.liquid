@@ -1,0 +1,46 @@
+<title>
+  {{ page_title }}
+  {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -}
+  {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -}
+  {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -}
+</title>
+
+{% if page_description %}
+  <meta name="description" content="{{ page_description | escape }}">
+{% endif %}
+
+<!-- Canonical URL -->
+<link rel="canonical" href="{{ canonical_url }}">
+
+<!-- Open Graph Meta Tags -->
+<meta property="og:site_name" content="{{ shop.name }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:type" content="{% if request.page_type == 'product' %}product{% else %}website{% endif %}">
+<meta property="og:description" content="{{ page_description | default: shop.description | escape }}">
+
+{% if request.page_type == 'product' %}
+  <meta property="og:price:amount" content="{{ product.selected_or_first_available_variant.price | money_without_currency | strip_html }}">
+  <meta property="og:price:currency" content="{{ cart.currency.iso_code }}">
+  {% if product.featured_image %}
+    <meta property="og:image" content="http:{{ product.featured_image | image_url: width: 1200 }}">
+    <meta property="og:image:secure_url" content="https:{{ product.featured_image | image_url: width: 1200 }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="1600">
+  {% endif %}
+{% elsif request.page_type == 'article' %}
+  {% if article.image %}
+    <meta property="og:image" content="http:{{ article.image | image_url: width: 1200 }}">
+    <meta property="og:image:secure_url" content="https:{{ article.image | image_url: width: 1200 }}">
+  {% endif %}
+{% else %}
+  {% if settings.logo %}
+    <meta property="og:image" content="http:{{ settings.logo | image_url: width: 1200 }}">
+    <meta property="og:image:secure_url" content="https:{{ settings.logo | image_url: width: 1200 }}">
+  {% endif %}
+{% endif %}
+
+<!-- Twitter Card Meta Tags -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page_title | escape }}">
+<meta name="twitter:description" content="{{ page_description | default: shop.description | escape }}">

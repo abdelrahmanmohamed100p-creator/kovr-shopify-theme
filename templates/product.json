@@ -1,0 +1,69 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variants": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "qty": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "desc": {
+          "type": "description",
+          "settings": {}
+        },
+        "details_tab": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Fabric & Construction",
+            "content": "<p>Tailored using premium cotton-spandex weaves locally sourced in Egypt. Built for standard high elastic gym performance and street comfort.</p>"
+          }
+        },
+        "shipping_tab": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Egypt Deliveries & Returns",
+            "content": "<p>2 to 4 working days nationwide in Egypt. Easy 14-day replacement or refund policy. Inspect items directly with the courier at your doorstep!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "variants",
+        "qty",
+        "buy",
+        "desc",
+        "details_tab",
+        "shipping_tab"
+      ],
+      "settings": {}
+    },
+    "related_products": {
+      "type": "best-sellers",
+      "settings": {
+        "title": "You May Also Like",
+        "subtitle": "Complete your training look with our streetwear essentials."
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related_products"
+  ]
+}

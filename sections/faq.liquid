@@ -1,0 +1,89 @@
+<div class="section-padding container" style="max-width: 800px;">
+  <div style="text-align: center; margin-bottom: 48px;">
+    <h1 class="section-title">{{ section.settings.title | default: 'FREQUENTLY ASKED QUESTIONS' }}</h1>
+    <p class="section-subtitle">{{ section.settings.subtitle | default: 'Quick support answers about shipping, sizing, and payment methods.' }}</p>
+  </div>
+
+  <div style="display: flex; flex-direction: column; border-top: 1px solid var(--color-border);">
+    {%- for block in section.blocks -%}
+      <div class="accordion" {{ block.shopify_attributes }}>
+        <button class="accordion__header" aria-expanded="false">
+          <span>{{ block.settings.question }}</span>
+          <span class="accordion__icon">{% render 'icons', icon: 'chevron-down' %}</span>
+        </button>
+        <div class="accordion__content">
+          <div class="accordion__content-inner" style="line-height: 1.7; font-size: 14px;">
+            {{ block.settings.answer }}
+          </div>
+        </div>
+      </div>
+    {%- endfor -}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "FAQ Accordions",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "FAQ"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "Frequently Asked Questions"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How long does shipping take in Egypt?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Accordions",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is the delivery timeline within Egypt?",
+            "answer": "<p>Delivery within Cairo and Giza takes 2 to 3 working days. Delivery to other governorates takes 3 to 4 working days.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I open the package and try on the size before paying?",
+            "answer": "<p>Yes. We allow courier inspection. If the size does not fit, you can return it with the courier directly and only pay the shipping fees.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I request an exchange or return?",
+            "answer": "<p>Contact our support team on Instagram or via email within 14 days of purchase. Items must be unworn, with original tags intact, and in their original packaging.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

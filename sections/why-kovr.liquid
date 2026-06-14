@@ -1,0 +1,130 @@
+<div style="background-color: var(--color-bg-secondary); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+  <div class="section-padding container">
+    <div style="text-align: center; margin-bottom: 56px;">
+      <span style="font-family: var(--font-heading); font-size: 11px; font-weight: 700; color: var(--color-accent); letter-spacing: 2px; text-transform: uppercase;">
+        {{ section.settings.kicker | default: 'ENGINEERED ATTRIBUTES' }}
+      </span>
+      <h2 class="section-title" style="margin-top: 8px;">{{ section.settings.title | default: 'WHY KOVR?' }}</h2>
+      <p class="section-subtitle">{{ section.settings.subtitle | default: 'No shortcuts. Only raw quality, built locally for the Egyptian streetwear market.' }}</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px;" class="benefits-grid">
+      {%- for block in section.blocks -%}
+        <div style="text-align: center; border: 1px solid var(--color-border); padding: 32px 20px; background-color: var(--color-bg);" {{ block.shopify_attributes }}>
+          <div style="font-family: var(--font-heading); font-size: 32px; font-weight: 900; color: var(--color-text-muted); margin-bottom: 16px;">
+            0{{ forloop.index }}
+          </div>
+          <h3 style="font-family: var(--font-heading); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 12px; text-transform: uppercase;">
+            {{ block.settings.title }}
+          </h3>
+          <p style="font-size: 13px; color: var(--color-text-muted); line-height: 1.6;">
+            {{ block.settings.description }}
+          </p>
+        </div>
+      {%- endfor -}
+    </div>
+  </div>
+</div>
+
+<style>
+@media (max-width: 1023px) {
+  .benefits-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+@media (max-width: 767px) {
+  .benefits-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Why KOVR",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Tagline",
+      "default": "ENGINEERED ATTRIBUTES"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "WHY KOVR?"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "No shortcuts. Only raw quality, built locally for the Egyptian streetwear market."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Benefit Title",
+          "default": "PREMIUM FIT"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Tailored cuts engineered to sit perfectly on the shoulders and chest while maintaining optimal movement."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why KOVR",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "PREMIUM FIT",
+            "description": "Tailored cuts engineered to sit perfectly on the shoulders and chest while maintaining optimal movement."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "BREATHABLE FABRICS",
+            "description": "Double-weave local cotton blends built to wick moisture away during high intensity gym sessions."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "GYM-READY INTERMEDIATES",
+            "description": "High-elastic compression seams designed to withstand stretch and heavy gym lifts."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "STREETWEAR DRIVEN",
+            "description": "Drop shoulders, oversized tees, and deep charcoal washes that look expensive in street environments."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "MINIMAL BRANDING",
+            "description": "Clean, hidden logos and labels. Let your confidence and performance fit speak for itself."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

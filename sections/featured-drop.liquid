@@ -1,0 +1,87 @@
+{%- liquid
+  assign featured_collection = collections[section.settings.collection]
+  assign product_limit = section.settings.product_limit | default: 4
+-%}
+
+<div class="section-padding container">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; flex-wrap: wrap; gap: 16px;">
+    <div>
+      <span style="font-family: var(--font-heading); font-size: 11px; font-weight: 700; color: var(--color-accent); letter-spacing: 2px; text-transform: uppercase;">
+        {{ section.settings.tagline | default: 'LIMITED SELECTION' }}
+      </span>
+      <h2 class="section-title" style="margin-top: 8px; margin-bottom: 0;">
+        {{ section.settings.title | default: 'UNDERCOVER DROP' }}
+      </h2>
+    </div>
+    {%- if featured_collection != blank -%}
+      <a href="{{ featured_collection.url }}" class="btn btn--secondary" style="min-width: auto; padding: 12px 28px;">
+        View All
+      </a>
+    {%- endif -}
+  </div>
+
+  <div class="product-grid">
+    {%- if featured_collection != blank and featured_collection.products_count > 0 -%}
+      {%- for product in featured_collection.products limit: product_limit -%}
+        {% render 'product-card', product: product %}
+      {%- endfor -}
+    {%- else -}
+      <!-- Empty/Onboarding Mock State -->
+      {%- for i in (1..product_limit) -%}
+        <div class="product-card">
+          <div class="product-card__media">
+            {{ 'product-' | append: i | placeholder_svg_tag: 'product-card__image product-card__image--primary' }}
+          </div>
+          <div class="product-card__info">
+            <div>
+              <div class="product-card__vendor">KOVR CLASSICS</div>
+              <h3 class="product-card__title">Compression Drop Shirt {{ i }}</h3>
+            </div>
+            <div class="product-card__price">
+              <span class="product-card__price-current">450.00 EGP</span>
+            </div>
+          </div>
+        </div>
+      {%- endfor -}
+    {%- endif -}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Featured Drop",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "LIMITED LAUNCH"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "UNDERCOVER DROP"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Featured Collection"
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "label": "Product Limit",
+      "min": 4,
+      "max": 12,
+      "step": 4,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Drop"
+    }
+  ]
+}
+{% endschema %}

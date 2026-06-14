@@ -1,0 +1,29 @@
+{
+  "sections": {
+    "header": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "story": {
+      "type": "brand-story",
+      "settings": {
+        "kicker": "OUR ROOT VALUES",
+        "headline": "DESIGNED FOR DISCIPLINE.<br>BUILT FOR MOVEMENT."
+      }
+    },
+    "trust": {
+      "type": "trust-bar",
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header",
+    "story",
+    "trust",
+    "newsletter"
+  ]
+}

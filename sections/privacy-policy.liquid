@@ -1,0 +1,32 @@
+<div class="section-padding container" style="max-width: 800px;">
+  <h1 class="section-title text-left" style="margin-bottom: 32px; border-bottom: 1px solid var(--color-border); padding-bottom: 16px;">
+    {{ section.settings.title | default: 'PRIVACY POLICY' }}
+  </h1>
+  <div style="font-size: 15px; color: var(--color-text-muted); line-height: 1.8;" class="rte">
+    <p style="margin-bottom: 16px;"><strong>Last Updated: {{ 'now' | date: '%B %d, %Y' }}</strong></p>
+    <p style="margin-bottom: 24px;">At KOVR, we respect your privacy. This policy explains what information we collect, how we protect it, and your rights when ordering streetwear units from our store.</p>
+    
+    <h2 style="font-family: var(--font-heading); font-size: 13px; color: #fff; text-transform: uppercase; margin-top: 32px; margin-bottom: 12px; letter-spacing: 1px;">1. Information We Collect</h2>
+    <p style="margin-bottom: 24px;">When you check out or create an account, we collect contact information (name, shipping address, Egyptian phone number, and email address). This is required to process deliveries and send shipping confirmations.</p>
+
+    <h2 style="font-family: var(--font-heading); font-size: 13px; color: #fff; text-transform: uppercase; margin-top: 32px; margin-bottom: 12px; letter-spacing: 1px;">2. Payment Security</h2>
+    <p style="margin-bottom: 24px;">All credit card transactions are handled securely via encrypted payment gateways. If you choose Cash on Delivery (COD), no financial details are stored online.</p>
+
+    <h2 style="font-family: var(--font-heading); font-size: 13px; color: #fff; text-transform: uppercase; margin-top: 32px; margin-bottom: 12px; letter-spacing: 1px;">3. Cookies & Analytics</h2>
+    <p style="margin-bottom: 24px;">We use subtle site cookies to optimize page load speeds, remember items placed inside your AJAX cart drawer, and track website performance to enhance your shopping experience.</p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Privacy Policy",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Privacy Policy"
+    }
+  ]
+}
+{% endschema %}

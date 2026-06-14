@@ -1,0 +1,82 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="">
+
+    {%- if settings.favicon != blank -}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -}
+
+    {% render 'seo-meta' %}
+
+    <!-- Shopify Core Header Output -->
+    {{ content_for_header }}
+
+    <!-- Inlined CSS Custom Properties mapping to Shopify Customizer Settings -->
+    <style>
+      :root {
+        --color-bg: {{ settings.color_bg | default: '#000000' }};
+        --color-bg-secondary: {{ settings.color_bg_secondary | default: '#0e0e0e' }};
+        --color-text: {{ settings.color_text | default: '#ffffff' }};
+        --color-text-muted: {{ settings.color_text_muted | default: '#8e8e93' }};
+        --color-border: {{ settings.color_border | default: '#222222' }};
+        --color-primary_cta: {{ settings.color_primary_cta | default: '#ffffff' }};
+        --color-primary_cta_text: {{ settings.color_primary_cta_text | default: '#000000' }};
+        --color-accent: {{ settings.color_accent | default: '#ff5500' }};
+        
+        --font-heading: {% if settings.font_headings == 'monaco' %}"Courier New", Courier, monospace{% else %}system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif{% endif %};
+        --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --letter-spacing-heading: {{ settings.heading_letter_spacing | default: 2 }}px;
+        --header-height: 80px;
+        --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        --container-max-width: 1440px;
+        --container-padding: 24px;
+      }
+      
+      @media (max-width: 767px) {
+        :root {
+          --header-height: 60px;
+          --container-padding: 16px;
+        }
+      }
+    </style>
+
+    <!-- Theme Stylesheet -->
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+  </head>
+
+  <body>
+    <a class="btn btn--primary" href="#MainContent" style="position: absolute; top: -100px; left: 0; z-index: 999; transition: top 0.2s;" onfocus="this.style.top='0'" onblur="this.style.top='-100px'">
+      {{ 'general.accessibility.skip_to_content' | t | default: 'Skip to content' }}
+    </a>
+
+    <!-- Layout Header Sections -->
+    {% section 'announcement-bar' %}
+    {% section 'header' %}
+
+    <!-- Main Content Area -->
+    <main role="main" id="MainContent" class="focus-none" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    <!-- Footer Area -->
+    {% section 'footer' %}
+
+    <!-- Reusable AJAX Drawers & Modals -->
+    {% render 'cart-drawer' %}
+    {% render 'quick-view-modal' %}
+    {% render 'size-guide-popup' %}
+
+    <!-- Drawer Overlay element -->
+    <div class="drawer-overlay"></div>
+
+    <!-- Structured JSON-LD Data for SEO -->
+    {% render 'structured-data' %}
+
+    <!-- Theme Javascript asset -->
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  </body>
+</html>

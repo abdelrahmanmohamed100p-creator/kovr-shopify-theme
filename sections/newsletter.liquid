@@ -1,0 +1,70 @@
+<div style="background-color: {{ section.settings.bg_color }}; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+  <div class="section-padding container" style="max-width: 600px; text-align: center;">
+    <span style="font-family: var(--font-heading); font-size: 11px; font-weight: 700; color: var(--color-accent); letter-spacing: 2px; text-transform: uppercase;">
+      {{ section.settings.kicker | default: 'SUBSCRIBE FOR ACCESS' }}
+    </span>
+    <h2 class="section-title" style="margin-top: 12px; margin-bottom: 16px;">
+      {{ section.settings.title | default: 'STAY AHEAD OF THE DROP' }}
+    </h2>
+    <p class="section-subtitle" style="margin-bottom: 32px;">
+      {{ section.settings.text | default: 'Our drop units sell out fast. Sign up to receive direct sms alerts and early purchase access before public launches.' }}
+    </p>
+
+    {%- form 'customer', class: 'newsletter-form' -}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <input 
+          type="email" 
+          name="contact[email]" 
+          class="form-input" 
+          placeholder="ENTER YOUR EMAIL ADDRESS" 
+          required
+        >
+        <button type="submit" class="btn btn--primary btn--full">
+          SUBSCRIBE
+        </button>
+      </div>
+      {%- if form.posted_successfully? -}
+        <p style="margin-top: 16px; color: var(--color-accent); font-size: 14px;">
+          {{ 'templates.contact.form.post_success' | t }}
+        </p>
+      {%- endif -}
+    {%- endform -}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Tagline",
+      "default": "SUBSCRIBE FOR ACCESS"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "STAY AHEAD OF THE DROP"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

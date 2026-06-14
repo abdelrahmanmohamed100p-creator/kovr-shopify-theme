@@ -1,0 +1,121 @@
+{%- liquid
+  assign bg_img = section.settings.bg_image
+-%}
+
+<div class="hero">
+  {%- if bg_img != blank -}
+    <div class="hero__bg" style="background-image: url('{{ bg_img | image_url: width: 2000 }}');"></div>
+  {%- else -}
+    <div class="hero__bg"></div>
+  {%- endif -}
+
+  <div class="container" style="position: relative; z-index: 5; width: 100%;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; min-height: 80vh;">
+      <!-- Hero Text Column -->
+      <div class="text-left" style="max-width: 600px;">
+        <h1 class="hero__headline" style="font-size: clamp(2.5rem, 5vw, 4.5rem); text-align: left; margin-bottom: 20px;">
+          {{ section.settings.headline | default: 'BUILT TO MOVE.<br>MADE TO KOVR.' }}
+        </h1>
+        <p class="hero__subheadline" style="text-align: left; margin-left: 0; margin-bottom: 36px; max-width: 500px;">
+          {{ section.settings.subheadline | default: 'Premium movement wear for the streets and the gym. Engineered with raw discipline and clean urban aesthetics.' }}
+        </p>
+        <div class="hero__actions" style="justify-content: flex-start;">
+          {%- if section.settings.cta_label_1 != blank -}
+            <a href="{{ section.settings.cta_link_1 | default: '/collections/all' }}" class="btn btn--primary">
+              {{ section.settings.cta_label_1 }}
+            </a>
+          {%- endif -}
+          {%- if section.settings.cta_label_2 != blank -}
+            <a href="{{ section.settings.cta_link_2 | default: '/collections' }}" class="btn btn--secondary">
+              {{ section.settings.cta_label_2 }}
+            </a>
+          {%- endif -}
+        </div>
+      </div>
+
+      <!-- Hero Shirt/Product Highlight Column -->
+      <div style="display: flex; justify-content: center; position: relative;">
+        {%- if section.settings.highlight_image != blank -}
+          <img 
+            src="{{ section.settings.highlight_image | image_url: width: 800 }}" 
+            alt="Product Highlight" 
+            style="width: 100%; max-width: 500px; transform: scale(1.05); animation: float 6s ease-in-out infinite;"
+            loading="eager"
+            width="500"
+            height="500"
+          >
+        {%- else -}
+          <!-- Standard placeholder graphic or mockup if none provided -->
+          <div style="width: 320px; height: 420px; background-color: rgba(255,255,255,0.03); border: 1px solid var(--color-border); display: flex; align-items: center; justify-content: center; color: var(--color-text-muted); text-transform: uppercase; font-family: var(--font-heading); font-size: 11px; letter-spacing: 1px;">
+            [ STREET ESSENTIAL HIGHLIGHT ]
+          </div>
+        {%- endif -}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "highlight_image",
+      "label": "Product Highlight Image (360/Cutout)"
+    },
+    {
+      "type": "html",
+      "id": "headline",
+      "label": "Headline",
+      "default": "BUILT TO MOVE.<br>MADE TO KOVR."
+    },
+    {
+      "type": "textarea",
+      "id": "subheadline",
+      "label": "Subheadline",
+      "default": "Premium movement wear for the streets and the gym. Engineered with raw discipline and clean urban aesthetics."
+    },
+    {
+      "type": "text",
+      "id": "cta_label_1",
+      "label": "First CTA Button Label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "cta_link_1",
+      "label": "First CTA Button Link"
+    },
+    {
+      "type": "text",
+      "id": "cta_label_2",
+      "label": "Second CTA Button Label",
+      "default": "Explore Drop"
+    },
+    {
+      "type": "url",
+      "id": "cta_link_2",
+      "label": "Second CTA Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

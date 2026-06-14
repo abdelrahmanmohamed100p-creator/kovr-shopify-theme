@@ -1,0 +1,32 @@
+<div class="section-padding container" style="max-width: 800px;">
+  <h1 class="section-title text-left" style="margin-bottom: 32px; border-bottom: 1px solid var(--color-border); padding-bottom: 16px;">
+    {{ section.settings.title | default: 'TERMS & CONDITIONS' }}
+  </h1>
+  <div style="font-size: 15px; color: var(--color-text-muted); line-height: 1.8;" class="rte">
+    <p style="margin-bottom: 16px;"><strong>Last Updated: {{ 'now' | date: '%B %d, %Y' }}</strong></p>
+    <p style="margin-bottom: 24px;">Welcome to KOVR. By browsing this store and completing an order, you agree to comply with and be bound by the following terms of purchase.</p>
+
+    <h2 style="font-family: var(--font-heading); font-size: 13px; color: #fff; text-transform: uppercase; margin-top: 32px; margin-bottom: 12px; letter-spacing: 1px;">1. Egyptian Market Orders</h2>
+    <p style="margin-bottom: 24px;">All prices listed on KOVR are in Egyptian Pounds (EGP). We reserve the right to cancel orders due to stock discrepancy or delivery limitations in remote Governorates.</p>
+
+    <h2 style="font-family: var(--font-heading); font-size: 13px; color: #fff; text-transform: uppercase; margin-top: 32px; margin-bottom: 12px; letter-spacing: 1px;">2. Order Verification</h2>
+    <p style="margin-bottom: 24px;">To protect against spam/fraudulent orders, we may contact you via phone or WhatsApp to verify your address details before shipping. Unverified orders will be cancelled after 48 hours.</p>
+
+    <h2 style="font-family: var(--font-heading); font-size: 13px; color: #fff; text-transform: uppercase; margin-top: 32px; margin-bottom: 12px; letter-spacing: 1px;">3. Intellectual Property</h2>
+    <p style="margin-bottom: 24px;">All design motifs, photos, graphics, logo details, and performance product text on this website are the sole property of KOVR and cannot be copied without permission.</p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Terms & Conditions",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Terms & Conditions"
+    }
+  ]
+}
+{% endschema %}

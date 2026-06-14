@@ -1,0 +1,103 @@
+{%- liquid
+  assign free_shipping_threshold = 150000
+  assign cart_total = cart.total_price
+  assign remaining_amount = free_shipping_threshold | minus: cart_total
+-%}
+
+<div class="section-padding container">
+  <h1 class="section-title text-left" style="margin-bottom: 40px;">Your Cart</h1>
+
+  {%- if cart.item_count > 0 -}
+    <form action="/cart" method="post" novalidate style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px;" class="cart-layout">
+      <!-- Items Table Column -->
+      <div>
+        <!-- Free Shipping Tracker -->
+        <div class="shipping-bar" style="margin-bottom: 32px;">
+          {% if remaining_amount > 0 %}
+            <p>{{ 'cart.general.free_shipping_remaining' | t: remaining: (remaining_amount | money) }}</p>
+            {% assign pct = cart_total | times: 100 | divided_by: free_shipping_threshold %}
+          {% else %}
+            <p>{{ 'cart.general.free_shipping_success' | t }}</p>
+            {% assign pct = 100 %}
+          {% endif %}
+          <div class="shipping-bar__progress">
+            <div class="shipping-bar__fill" style="width: {{ pct }}%;"></div>
+          </div>
+        </div>
+
+        <!-- Items Rows -->
+        <div style="display: flex; flex-direction: column; gap: 32px;">
+          {%- for item in cart.items -%}
+            <div style="display: flex; gap: 24px; border-bottom: 1px solid var(--color-border); padding-bottom: 24px;">
+              <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}" style="width: 120px; aspect-ratio: 3/4; object-fit: cover;" loading="lazy">
+              
+              <div style="flex-grow: 1;">
+                <h2 style="font-size: 16px; font-weight: bold; margin-bottom: 4px;"><a href="{{ item.url }}">{{ item.product.title }}</a></h2>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p style="font-size: 12px; color: var(--color-text-muted); margin-bottom: 12px;">{{ item.variant.title }}</p>
+                {%- endunless -}
+
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 16px;">
+                  <div class="cart-drawer-item__quantity-selector">
+                    <button type="submit" name="update" class="qty-btn" onclick="const input = this.parentElement.querySelector('input'); input.value = Math.max(0, parseInt(input.value) - 1)">-</button>
+                    <input type="text" name="updates[]" value="{{ item.quantity }}" style="width: 32px; text-align: center; border: none; background: none; color: #fff;" readonly>
+                    <button type="submit" name="update" class="qty-btn" onclick="const input = this.parentElement.querySelector('input'); input.value = parseInt(input.value) + 1">+</button>
+                  </div>
+                  
+                  <span style="font-family: var(--font-heading); font-size: 16px; font-weight: 700;">{{ item.final_line_price | money }}</span>
+                </div>
+                
+                <a href="/cart/change?line={{ forloop.index }}&quantity=0" style="display: inline-block; font-size: 12px; color: var(--color-text-muted); text-decoration: underline; margin-top: 12px;">Remove</a>
+              </div>
+            </div>
+          {%- endfor -}
+        </div>
+      </div>
+
+      <!-- Cart Sidebar Column -->
+      <div style="background-color: var(--color-bg-secondary); border: 1px solid var(--color-border); padding: 32px; height: fit-content; position: sticky; top: calc(var(--header-height) + 40px);">
+        <h2 style="font-family: var(--font-heading); font-size: 14px; margin-bottom: 24px; text-transform: uppercase;">Summary</h2>
+        
+        <!-- Cart note -->
+        <div style="margin-bottom: 32px;">
+          <label class="form-label" for="CartNote">Add Special Delivery Instructions</label>
+          <textarea id="CartNote" name="note" class="form-input" rows="4" style="resize: none;" placeholder="Gate codes, delivery hours, or local pickup guidelines...">{{ cart.note }}</textarea>
+        </div>
+
+        <!-- Price Details -->
+        <div style="border-top: 1px solid var(--color-border); padding-top: 24px; margin-bottom: 32px;">
+          <div style="display: flex; justify-content: space-between; font-family: var(--font-heading); font-size: 16px; font-weight: 700; margin-bottom: 12px;">
+            <span>Subtotal</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <p style="font-size: 12px; color: var(--color-text-muted);">Taxes and shipping calculated at checkout</p>
+        </div>
+
+        <button type="submit" name="checkout" class="btn btn--primary btn--full" style="padding: 18px 0;">
+          Proceed to Checkout
+        </button>
+      </div>
+    </form>
+  {%- else -}
+    <div class="text-center" style="padding: 120px 0;">
+      <p class="section-subtitle">Your cart is empty.</p>
+      <a href="/collections/all" class="btn btn--primary" style="margin-top: 24px;">Continue Shopping</a>
+    </div>
+  {%- endif -}
+</div>
+
+<style>
+@media (max-width: 1023px) {
+  .cart-layout {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Cart Page",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,140 @@
+{%- liquid
+  assign limit = section.settings.products_per_page | default: 12
+-%}
+
+<div class="section-padding container">
+  <!-- Collection Header -->
+  <div style="border-bottom: 1px solid var(--color-border); padding-bottom: 32px; margin-bottom: 40px;">
+    <h1 class="section-title text-left" style="margin-bottom: 12px;">{{ collection.title }}</h1>
+    {%- if collection.description != blank -}
+      <div style="font-size: 15px; color: var(--color-text-muted); max-width: 800px; line-height: 1.7;">
+        {{ collection.description }}
+      </div>
+    {%- endif -}
+  </div>
+
+  {%- paginate collection.products by limit -%}
+    <div class="collection-layout">
+      
+      <!-- Sidebar Filters Column -->
+      <aside class="collection-filters">
+        <form id="CollectionFiltersForm" class="filter-form">
+          <!-- Active sorting parameter -->
+          {%- if collection.sort_by != blank -}
+            <input type="hidden" name="sort_by" value="{{ collection.sort_by }}">
+          {%- endif -}
+
+          {%- for filter in collection.filters -%}
+            <div class="filter-group" style="margin-bottom: 32px;">
+              <h3 class="filter-group__title">{{ filter.label }}</h3>
+              
+              <ul class="filter-group__list">
+                {%- for value in filter.values -%}
+                  <li>
+                    <label class="filter-checkbox">
+                      <input 
+                        type="checkbox" 
+                        name="{{ value.param_name }}" 
+                        value="{{ value.value }}"
+                        {% if value.active %}checked{% endif %}
+                        {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                        onchange="this.closest('form').submit();"
+                      >
+                      <span>{{ value.label }} ({{ value.count }})</span>
+                    </label>
+                  </li>
+                {%- endfor -}
+              </ul>
+            </div>
+          {%- endfor -}
+
+          <!-- Clear All active filters link -->
+          <div style="margin-top: 16px;">
+            <a href="{{ collection.url }}" style="font-size: 12px; font-weight: bold; text-decoration: underline; color: var(--color-accent);">
+              Clear All Filters
+            </a>
+          </div>
+        </form>
+      </aside>
+
+      <!-- Products Grid Column -->
+      <div>
+        <!-- Sort Select Bar -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+          <div style="font-size: 13px; color: var(--color-text-muted);">
+            {{ collection.products_count }} Products
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <label for="SortBy" style="font-family: var(--font-heading); font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">Sort By:</label>
+            <select 
+              id="SortBy" 
+              class="form-input" 
+              style="padding: 8px 16px; font-size: 12px; width: 180px;" 
+              onchange="location.href = '?sort_by=' + this.value;"
+            >
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value }}" {% if option.value == collection.sort_by %}selected{% endif %}>
+                  {{ option.name }}
+                </option>
+              {%- endfor -}
+            </select>
+          </div>
+        </div>
+
+        {%- if collection.products.size > 0 -%}
+          <div class="product-grid">
+            {%- for product in collection.products -%}
+              {% render 'product-card', product: product %}
+            {%- endfor -}
+          </div>
+
+          <!-- Pagination Links -->
+          {%- if paginate.pages > 1 -%}
+            <div style="margin-top: 64px; display: flex; justify-content: center; gap: 12px; align-items: center; font-family: var(--font-heading); font-size: 13px;">
+              {%- if paginate.previous -%}
+                <a href="{{ paginate.previous.url }}" style="border: 1px solid var(--color-border); padding: 8px 16px;">&laquo; Previous</a>
+              {%- endif -}
+              
+              {%- for part in paginate.parts -%}
+                {%- if part.is_link -%}
+                  <a href="{{ part.url }}" style="border: 1px solid var(--color-border); padding: 8px 16px;">{{ part.title }}</a>
+                {%- else -%}
+                  <span style="border: 1px solid var(--color-text); background-color: var(--color-text); color: var(--color-bg); padding: 8px 16px;">{{ part.title }}</span>
+                {%- endif -}
+              {%- endfor -}
+
+              {%- if paginate.next -%}
+                <a href="{{ paginate.next.url }}" style="border: 1px solid var(--color-border); padding: 8px 16px;">Next &raquo;</a>
+              {%- endif -}
+            </div>
+          {%- endif -}
+
+        {%- else -}
+          <div class="text-center" style="padding: 80px 0;">
+            <p class="section-subtitle">No products found. Try relaxing your filters.</p>
+            <a href="{{ collection.url }}" class="btn btn--primary" style="margin-top: 24px;">Reset filters</a>
+          </div>
+        {%- endif -}
+      </div>
+
+    </div>
+  {%- endpaginate -}
+</div>
+
+{% schema %}
+{
+  "name": "Collection Catalog",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 24,
+      "step": 4,
+      "default": 12
+    }
+  ]
+}
+{% endschema %}

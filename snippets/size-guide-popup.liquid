@@ -1,0 +1,67 @@
+{% comment %}
+  KOVR Size Guide Popup Modal Snippet
+  Usage: {% render 'size-guide-popup' %}
+{% endcomment %}
+
+<div id="SizeGuideModal" class="modal" aria-hidden="true" tabindex="-1">
+  <button type="button" class="modal__close" data-modal-close aria-label="Close modal">
+    {% render 'icons', icon: 'close' %}
+  </button>
+  <div class="modal__content">
+    <h2 class="section-title text-center" style="margin-bottom: 24px;">Size Guide</h2>
+    <p class="section-subtitle text-center" style="margin-bottom: 32px;">Measure yourself to find the perfect KOVR fit. All measurements are in cm.</p>
+    
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; text-align: left; margin-bottom: 32px;">
+        <thead>
+          <tr style="border-bottom: 2px solid var(--color-border); font-family: var(--font-heading); font-size: 12px; text-transform: uppercase;">
+            <th style="padding: 12px;">Size</th>
+            <th style="padding: 12px;">Chest (cm)</th>
+            <th style="padding: 12px;">Length (cm)</th>
+            <th style="padding: 12px;">Sleeve (cm)</th>
+          </tr>
+        </thead>
+        <tbody style="font-size: 14px;">
+          <tr style="border-bottom: 1px solid var(--color-border);">
+            <td style="padding: 12px; font-weight: bold;">S</td>
+            <td style="padding: 12px;">92 - 97</td>
+            <td style="padding: 12px;">68</td>
+            <td style="padding: 12px;">20</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border);">
+            <td style="padding: 12px; font-weight: bold;">M</td>
+            <td style="padding: 12px;">98 - 103</td>
+            <td style="padding: 12px;">70</td>
+            <td style="padding: 12px;">21</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border);">
+            <td style="padding: 12px; font-weight: bold;">L</td>
+            <td style="padding: 12px;">104 - 109</td>
+            <td style="padding: 12px;">72</td>
+            <td style="padding: 12px;">22</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border);">
+            <td style="padding: 12px; font-weight: bold;">XL</td>
+            <td style="padding: 12px;">110 - 115</td>
+            <td style="padding: 12px;">74</td>
+            <td style="padding: 12px;">23</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border);">
+            <td style="padding: 12px; font-weight: bold;">XXL</td>
+            <td style="padding: 12px;">116 - 121</td>
+            <td style="padding: 12px;">76</td>
+            <td style="padding: 12px;">24</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="shipping-bar" style="background-color: var(--color-bg-secondary); border: 1px solid var(--color-border); padding: 20px;">
+      <h3 style="font-family: var(--font-heading); font-size: 12px; margin-bottom: 8px; text-transform: uppercase;">Fit Recommendations</h3>
+      <p style="font-size: 13px; color: var(--color-text-muted); line-height: 1.5;">
+        <strong>Compression Wear:</strong> True to size for a locked-in, performance fit. Size up if you prefer a slightly relaxed compression feel.<br>
+        <strong>Basic Tees & Streetwear:</strong> Designed with an oversized drop-shoulder cut. Order your normal size for the intended streetwear look, or size down for a standard fit.
+      </p>
+    </div>
+  </div>
+</div>

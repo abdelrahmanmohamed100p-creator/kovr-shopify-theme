@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "faq",
+      "settings": {
+        "title": "FAQ",
+        "subtitle": "Frequently Asked Questions"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

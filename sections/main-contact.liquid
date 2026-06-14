@@ -1,0 +1,76 @@
+<div class="section-padding container" style="max-width: 600px;">
+  <h1 class="section-title text-center" style="margin-bottom: 16px;">{{ page.title }}</h1>
+  {%- if page.content != blank -}
+    <div style="font-size: 14px; color: var(--color-text-muted); text-align: center; margin-bottom: 40px;">
+      {{ page.content }}
+    </div>
+  {%- endif -}
+
+  {%- form 'contact', class: 'contact-form' -}
+    {%- if form.posted_successfully? -}
+      <div class="shipping-bar" style="background-color: var(--color-bg-secondary); border-color: var(--color-text); margin-bottom: 32px;">
+        <p style="font-weight: bold; color: var(--color-text);">{{ 'templates.contact.form.post_success' | t }}</p>
+      </div>
+    {%- endif -}
+
+    {%- if form.errors -}
+      <div class="shipping-bar" style="background-color: var(--color-bg-secondary); border-color: var(--color-accent); margin-bottom: 32px; color: var(--color-accent);">
+        <p>Please check the fields and try again.</p>
+      </div>
+    {%- endif -}
+
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+      <div>
+        <label for="ContactFormName" class="form-label">{{ 'templates.contact.form.name' | t }}</label>
+        <input 
+          type="text" 
+          id="ContactFormName" 
+          name="contact[name]" 
+          class="form-input" 
+          placeholder="ENTER YOUR FULL NAME" 
+          value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+          required
+        >
+      </div>
+
+      <div>
+        <label for="ContactFormEmail" class="form-label">{{ 'templates.contact.form.email' | t }}</label>
+        <input 
+          type="email" 
+          id="ContactFormEmail" 
+          name="contact[email]" 
+          class="form-input" 
+          placeholder="ENTER YOUR EMAIL ADDRESS" 
+          value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+          spellcheck="false"
+          autocapitalize="off"
+          required
+        >
+      </div>
+
+      <div>
+        <label for="ContactFormMessage" class="form-label">{{ 'templates.contact.form.message' | t }}</label>
+        <textarea 
+          id="ContactFormMessage" 
+          name="contact[body]" 
+          class="form-input" 
+          rows="6" 
+          style="resize: none;" 
+          placeholder="HOW CAN WE HELP YOU?"
+          required
+        >{% if form.body %}{{ form.body }}{% endif %}</textarea>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--full" style="margin-top: 12px; padding: 18px 0;">
+        {{ 'templates.contact.form.send' | t }}
+      </button>
+    </div>
+  {%- endform -}
+</div>
+
+{% schema %}
+{
+  "name": "Contact Form",
+  "settings": []
+}
+{% endschema %}

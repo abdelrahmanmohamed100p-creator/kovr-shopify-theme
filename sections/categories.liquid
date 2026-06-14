@@ -1,0 +1,186 @@
+<div class="section-padding container">
+  <h2 class="section-title text-center">{{ section.settings.title | default: 'COLLECTIONS' }}</h2>
+  <p class="section-subtitle text-center">{{ section.settings.subtitle | default: 'Dark essentials. Clean cuts. Strong identity.' }}</p>
+
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;" class="categories-grid">
+    {%- for block in section.blocks -%}
+      <a href="{{ block.settings.link | default: '/collections' }}" class="category-card" {{ block.shopify_attributes }}>
+        <div class="category-card__media">
+          {%- if block.settings.image != blank -}
+            <img 
+              src="{{ block.settings.image | image_url: width: 600 }}" 
+              alt="{{ block.settings.title }}" 
+              loading="lazy"
+              width="300"
+              height="400"
+              class="category-card__img"
+            >
+          {%- else -}
+            <div class="category-card__placeholder">
+              [ {{ block.settings.title }} ]
+            </div>
+          {%- endif -}
+          <div class="category-card__overlay"></div>
+          <div class="category-card__info">
+            <h3 class="category-card__title">{{ block.settings.title }}</h3>
+            <span class="category-card__cta">Explore</span>
+          </div>
+        </div>
+      </a>
+    {%- endfor -}
+  </div>
+</div>
+
+<style>
+.category-card {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  aspect-ratio: 3/4;
+}
+
+.category-card__media {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.category-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.category-card:hover .category-card__img {
+  transform: scale(1.05);
+}
+
+.category-card__placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  color: var(--color-text-muted);
+}
+
+.category-card__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.85) 100%);
+  z-index: 2;
+}
+
+.category-card__info {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.category-card__title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.category-card__cta {
+  font-family: var(--font-heading);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.7;
+  transition: var(--transition-smooth);
+}
+
+.category-card:hover .category-card__cta {
+  opacity: 1;
+  padding-left: 4px;
+}
+
+@media (max-width: 1023px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+@media (max-width: 500px) {
+  .category-card__info {
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+  }
+  .category-card__title {
+    font-size: 16px;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Product Categories",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "THE COLLECTION UNITS"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "Dark essentials. Clean cuts. Strong identity."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Collection Title",
+          "default": "COMPRESSION"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Collection Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Categories",
+      "blocks": [
+        { "type": "category", "settings": { "title": "COMPRESSION" } },
+        { "type": "category", "settings": { "title": "BASICS" } },
+        { "type": "category", "settings": { "title": "GYM WEAR" } },
+        { "type": "category", "settings": { "title": "NEW DROP" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

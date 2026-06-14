@@ -1,0 +1,116 @@
+{%- liquid
+  assign transparent_header = false
+  if section.settings.transparent_header and template.name == 'index'
+    assign transparent_header = true
+  endif
+-%}
+
+<header class="site-header{% if transparent_header %} site-header--transparent{% endif %}" data-transparent="{{ transparent_header }}">
+  <div class="container header__wrapper">
+    <!-- Mobile Menu Toggle Button -->
+    <button type="button" class="header__icon-btn mobile-menu-trigger" data-mobile-menu-trigger aria-label="{{ 'general.accessibility.menu' | t }}">
+      {% render 'icons', icon: 'menu' %}
+    </button>
+
+    <!-- Logo / Brand Title -->
+    <div class="header__logo">
+      {%- if section.settings.logo != blank -}
+        <a href="{{ routes.root_url }}">
+          <img 
+            src="{{ section.settings.logo | image_url: width: 180 }}" 
+            alt="{{ shop.name }}" 
+            width="{{ section.settings.logo_width }}"
+            height="auto"
+          >
+        </a>
+      {%- else -}
+        <a href="{{ routes.root_url }}">{{ shop.name }}</a>
+      {%- endif -}
+    </div>
+
+    <!-- Desktop Navigation Menu -->
+    <nav class="header__nav" role="navigation">
+      {%- for link in linklists[section.settings.menu].links -}
+        <a href="{{ link.url }}" class="header__nav-link">{{ link.title }}</a>
+      {%- endfor -}
+    </nav>
+
+    <!-- Actions: Search, Account, Cart Icons -->
+    <div class="header__actions">
+      <!-- Live Search Button Toggle -->
+      <a href="{{ routes.search_url }}" class="header__icon-btn" aria-label="Search">
+        {% render 'icons', icon: 'search' %}
+      </a>
+
+      <!-- Account login link -->
+      {%- if shop.customer_accounts_enabled -}
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="header__icon-btn" aria-label="Account">
+          {% render 'icons', icon: 'account' %}
+        </a>
+      {%- endif -}
+
+      <!-- Cart Drawer Trigger Button -->
+      <a href="{{ routes.cart_url }}" class="header__icon-btn" data-cart-drawer-trigger aria-label="{{ 'general.accessibility.cart' | t }}">
+        {% render 'icons', icon: 'cart' %}
+        <span class="header__cart-count" {% if cart.item_count == 0 %}style="display: none;"{% endif %}>
+          {{ cart.item_count }}
+        </span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Navigation Drawer Menu -->
+<div id="MobileMenuDrawer" class="drawer" aria-hidden="true" tabindex="-1">
+  <div class="drawer__header">
+    <h2 class="drawer__title">Menu</h2>
+    <button type="button" class="drawer__close" data-mobile-menu-close aria-label="Close menu">
+      {% render 'icons', icon: 'close' %}
+    </button>
+  </div>
+  <div class="drawer__content">
+    <nav style="display: flex; flex-direction: column; gap: 24px; font-family: var(--font-heading); font-size: 18px; font-weight: 700; text-transform: uppercase;">
+      {%- for link in linklists[section.settings.menu].links -}
+        <a href="{{ link.url }}" style="border-bottom: 1px solid var(--color-border); padding-bottom: 12px;">{{ link.title }}</a>
+      {%- endfor -}
+      {%- if shop.customer_accounts_enabled -}
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" style="border-bottom: 1px solid var(--color-border); padding-bottom: 12px;">Account</a>
+      {%- endif -}
+    </nav>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo Max Width",
+      "min": 50,
+      "max": 250,
+      "step": 10,
+      "unit": "px",
+      "default": 120
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_header",
+      "label": "Transparent on Homepage Hero",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

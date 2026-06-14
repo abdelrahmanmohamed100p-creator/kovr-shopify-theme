@@ -1,0 +1,103 @@
+{% comment %}
+  KOVR AJAX Cart Drawer Snippet
+  Usage: {% render 'cart-drawer' %}
+{% endcomment %}
+
+{%- liquid
+  assign free_shipping_threshold = 150000 // 1500 EGP in cents
+  assign cart_total = cart.total_price
+  assign remaining_amount = free_shipping_threshold | minus: cart_total
+-%}
+
+<div id="CartDrawer" class="drawer" aria-hidden="true" tabindex="-1">
+  <div class="drawer__header">
+    <h2 class="drawer__title">{{ 'cart.general.title' | t }}</h2>
+    <button type="button" class="drawer__close" data-drawer-close aria-label="{{ 'general.accessibility.close' | t }}">
+      {% render 'icons', icon: 'close' %}
+    </button>
+  </div>
+
+  <div class="drawer__content">
+    <!-- Free Shipping Progress Bar -->
+    <div class="shipping-bar" data-shipping-threshold="{{ free_shipping_threshold }}">
+      {% if cart.item_count > 0 %}
+        {% if remaining_amount > 0 %}
+          <p class="shipping-bar__message" data-shipping-msg>
+            {{ 'cart.general.free_shipping_remaining' | t: remaining: (remaining_amount | money) }}
+          </p>
+          {% assign pct = cart_total | times: 100 | divided_by: free_shipping_threshold %}
+        {% else %}
+          <p class="shipping-bar__message" data-shipping-msg>
+            {{ 'cart.general.free_shipping_success' | t }}
+          </p>
+          {% assign pct = 100 %}
+        {% endif %}
+      {% else %}
+        <p class="shipping-bar__message">Add items to earn free shipping.</p>
+        {% assign pct = 0 %}
+      {% endif %}
+      <div class="shipping-bar__progress">
+        <div class="shipping-bar__fill" style="width: {{ pct }}%;"></div>
+      </div>
+    </div>
+
+    <!-- Items List -->
+    <div class="cart-drawer-items">
+      {% if cart.item_count > 0 %}
+        {% for item in cart.items %}
+          <div class="cart-drawer-item" data-item-key="{{ item.key }}">
+            <img class="cart-drawer-item__image" src="{{ item.image | image_url: width: 120 }}" alt="{{ item.title | escape }}" loading="lazy">
+            <div class="cart-drawer-item__info">
+              <h3 class="cart-drawer-item__title"><a href="{{ item.url }}">{{ item.product.title }}</a></h3>
+              {% unless item.product.has_only_default_variant %}
+                <p class="cart-drawer-item__meta">{{ item.variant.title }}</p>
+              {% endunless %}
+              
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 12px;">
+                <div class="cart-drawer-item__quantity-selector">
+                  <button type="button" class="qty-btn" data-qty-change="minus" data-item-key="{{ item.key }}" aria-label="Decrease quantity">-</button>
+                  <input type="text" class="qty-input" data-qty-input value="{{ item.quantity }}" readonly aria-label="Quantity">
+                  <button type="button" class="qty-btn" data-qty-change="plus" data-item-key="{{ item.key }}" aria-label="Increase quantity">+</button>
+                </div>
+                
+                <span class="cart-drawer-item__price">{{ item.final_line_price | money }}</span>
+              </div>
+
+              <button type="button" class="btn-link" style="font-size: 11px; color: var(--color-text-muted); margin-top: 8px; text-decoration: underline;" data-cart-remove data-item-key="{{ item.key }}">
+                Remove
+              </button>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="text-center" style="padding: 40px 0;">
+          <p class="footer-block__text">{{ 'cart.general.empty' | t }}</p>
+          <button type="button" class="btn btn--primary" style="margin-top: 20px;" data-drawer-close>
+            {{ 'cart.general.continue_shopping' | t }}
+          </button>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="drawer__footer">
+    {% if cart.item_count > 0 %}
+      <div style="display: none;" data-cart-count-value>{{ cart.item_count }}</div>
+      
+      <!-- Order Notes -->
+      <div style="margin-bottom: 20px;">
+        <label for="CartDrawerNote" class="form-label">{{ 'cart.general.note' | t }}</label>
+        <textarea id="CartDrawerNote" class="form-input" name="note" rows="2" style="resize: none;" placeholder="Special gymwear delivery notes...">{{ cart.note }}</textarea>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; font-family: var(--font-heading); margin-bottom: 20px; font-size: 16px; font-weight: 700;">
+        <span>{{ 'cart.general.subtotal' | t }}</span>
+        <span>{{ cart.total_price | money }}</span>
+      </div>
+
+      <a href="/checkout" class="btn btn--primary btn--full">
+        {{ 'cart.general.checkout' | t }}
+      </a>
+    {% endif %}
+  </div>
+</div>

@@ -1,0 +1,66 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "headline": "BUILT TO MOVE.<br>MADE TO KOVR.",
+        "subheadline": "Premium movement wear for the streets and the gym. Engineered with raw discipline and clean urban aesthetics.",
+        "cta_label_1": "Shop Now",
+        "cta_label_2": "Explore Drop"
+      }
+    },
+    "trust_bar": {
+      "type": "trust-bar",
+      "settings": {}
+    },
+    "categories": {
+      "type": "categories",
+      "settings": {}
+    },
+    "featured_drop": {
+      "type": "featured-drop",
+      "settings": {
+        "title": "UNDERCOVER DROP",
+        "tagline": "LIMITED DROP LAUNCH"
+      }
+    },
+    "lookbook": {
+      "type": "lookbook",
+      "settings": {}
+    },
+    "why_kovr": {
+      "type": "why-kovr",
+      "settings": {}
+    },
+    "best_sellers": {
+      "type": "best-sellers",
+      "settings": {
+        "title": "BEST SELLERS"
+      }
+    },
+    "brand_story": {
+      "type": "brand-story",
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    },
+    "instagram": {
+      "type": "instagram-gallery",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "trust_bar",
+    "categories",
+    "featured_drop",
+    "lookbook",
+    "why_kovr",
+    "best_sellers",
+    "brand_story",
+    "newsletter",
+    "instagram"
+  ]
+}

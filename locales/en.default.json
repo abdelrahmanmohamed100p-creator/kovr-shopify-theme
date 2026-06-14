@@ -1,0 +1,56 @@
+{
+  "general": {
+    "search": {
+      "placeholder": "Search KOVR...",
+      "submit": "Search",
+      "no_results": "No results found for \"{{ terms }}\".",
+      "heading": "Search Results"
+    },
+    "accessibility": {
+      "close": "Close",
+      "menu": "Menu",
+      "cart": "Shopping Cart",
+      "skip_to_content": "Skip to content"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "size_guide": "Size Guide",
+      "sticky_cart_title": "Select Options",
+      "view_details": "View Product Details",
+      "low_stock_msg": "Only a few items left in stock!"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your Cart",
+      "empty": "Your cart is empty",
+      "subtotal": "Subtotal",
+      "checkout": "Proceed to Checkout",
+      "continue_shopping": "Continue Shopping",
+      "note": "Add a note to your order",
+      "free_shipping_success": "You've earned FREE shipping!",
+      "free_shipping_remaining": "Spend {{ remaining }} more for FREE shipping."
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "404 Page Not Found",
+      "subtext": "The page you are looking for does not exist.",
+      "link": "Go back home"
+    },
+    "contact": {
+      "form": {
+        "name": "Name",
+        "email": "Email",
+        "message": "Message",
+        "send": "Send Message",
+        "post_success": "Thanks for contacting us. We'll get back to you as soon as possible."
+      }
+    }
+  }
+}
