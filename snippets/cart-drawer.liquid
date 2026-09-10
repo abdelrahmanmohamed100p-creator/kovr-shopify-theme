@@ -4,7 +4,7 @@
 {% endcomment %}
 
 {%- liquid
-  assign free_shipping_threshold = 150000 // 1500 EGP in cents
+  assign free_shipping_threshold = 150000
   assign cart_total = cart.total_price
   assign remaining_amount = free_shipping_threshold | minus: cart_total
 -%}
@@ -23,7 +23,7 @@
       {% if cart.item_count > 0 %}
         {% if remaining_amount > 0 %}
           <p class="shipping-bar__message" data-shipping-msg>
-            {{ 'cart.general.free_shipping_remaining' | t: remaining: (remaining_amount | money) }}
+            {{ 'cart.general.free_shipping_remaining' | t: remaining: remaining_amount | money }}
           </p>
           {% assign pct = cart_total | times: 100 | divided_by: free_shipping_threshold %}
         {% else %}
@@ -101,3 +101,18 @@
     {% endif %}
   </div>
 </div>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: assign free_shipping_threshold = 150000 // 1500 EGP in cents
+  to: assign free_shipping_threshold = 150000
+  position: 113..152
+- from: "{{ 'cart.general.free_shipping_remaining' | t: remaining: (remaining_amount
+    | money) }}"
+  to: "{{ 'cart.general.free_shipping_remaining' | t: remaining: remaining_amount
+    | money }}"
+  position: 928..1013
+{% endcomment %}
